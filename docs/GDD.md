@@ -1,0 +1,33 @@
+# Game design document — concept draft
+
+## Vision
+
+Technology Overhaul extends inZOI with long-term engineering careers, independent product development, open collaboration and simulated business management.
+
+## Design pillars
+
+- Meaningful engineering decisions and consequences rather than progress bars alone.
+- Multiple viable strategies; no universally optimal path.
+- Autonomous competitors and open projects.
+- Personal and company finances remain separate.
+- Failure and recovery are possible.
+- Professional progress connects to a character's needs, personality, family and daily life.
+- Independent engineers, maintainers and entrepreneurs should be equally valid paths.
+
+## Planned systems
+
+- Software: backend, frontend, systems, mobile, games and DevOps; design, implementation, tests, release, maintenance and technical debt.
+- Hardware: electronics, microcontrollers, embedded systems, PCB design, robotics, components and prototyping.
+- ZoiHub and open hardware: fictional repositories, issues, reviews, contributors, maintainers, schematics and firmware.
+- ZoiStarter: fictional crowdfunding and fulfillment.
+- Companies and markets: autonomous participants, buyer segments, suppliers, prices, obsolescence and competition.
+
+## First playable slice (proposed)
+
+A Zoi chooses a small software project, makes design and quality tradeoffs, allocates work sessions around daily needs, tests and publishes it, then responds to feedback and maintenance. A simple outcome/reward model precedes full market simulation.
+
+## References to research
+
+Software Inc., Computer Tycoon, GearCity, Startup Company, CORES Hardware Tycoon, GitHub and Kickstarter. Analyze transferable principles, not copy specific interfaces, assets or levels.
+
+Detailed rules, formulas, UI and balance are not yet approved. Document alternatives and test assumptions before implementation.
