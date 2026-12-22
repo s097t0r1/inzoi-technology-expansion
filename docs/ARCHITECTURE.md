@@ -41,6 +41,10 @@ Detailed evidence belongs in [API_CAPABILITIES.md](API_CAPABILITIES.md) and [TEC
 - If state is necessary, distinguish loaded save identity, restore point, session and character. Validate the complete snapshot before replacement, keep a recoverable checkpoint and never silently reset incompatible data. Do not store native handles or pending effects.
 - Prefer additive data changes, minimal shared-resource modifications and clear ownership. Test competing mods or data overrides where applicable; do not copy proprietary assets.
 
+## Deferred UMBRA integration (M02, proposed)
+
+[UMBRA](design/UMBRA.md) is a separate in-game application concept, not a replacement for native career or freelance screens. Its possible custom UI, fictional contract records and character-specific profile/history are later feature boundaries, not M00/M01 requirements. Any required save-linked state and activity/reward integration must use verified adapters; reuse native skills and outcomes where supported. The community represents fictional in-game participants only: no external service, real user accounts, messaging network or live network access. Evaluate a minimal verified UI entry or defer the feature if integration is unavailable. No implementation technology or additional module is approved here.
+
 ## Implementation process
 
 M00: isolated probes only. M01: choose one feature, adopt the smallest required authoring and runtime strategy, define explicit contracts only for the used adapters, and test before broadening scope. No general event bus, scheduler, market engine, product catalog or standalone career system in the first release.

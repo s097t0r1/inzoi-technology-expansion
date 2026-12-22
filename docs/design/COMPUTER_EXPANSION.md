@@ -38,7 +38,7 @@ If native Programming is available, reuse it for eligibility/progression only af
 
 ## Deferred
 
-Native freelance extension, different programs/levels, educational competitions, fictional narrative activities and Hackerspace are later options. A full independent software product lifecycle or market is explicitly not required for M01.
+Native freelance extension, different programs/levels, educational competitions, the separate [UMBRA application](UMBRA.md) and Hackerspace are later options. A full independent software product lifecycle or market is explicitly not required for M01.
 
 ## Next steps
 

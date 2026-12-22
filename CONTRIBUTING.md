@@ -7,7 +7,7 @@ The project is in early technical feasibility research (M00). There is no playab
 - Suggest a small new computer or programming activity, useful application, technology freelance assignment or educational challenge.
 - Report a specific gap in native inZOI gameplay and explain what your idea adds without duplicating existing features.
 - Share reproducible ModKit findings with official references, game and editor versions, minimal steps, observed behavior and limitations.
-- Discuss larger changes in an issue first. Check the [roadmap](docs/ROADMAP.md) and [MVP design](docs/design/COMPUTER_EXPANSION.md) before proposing a feature.
+- Discuss larger changes in an issue first. Check the [roadmap](docs/ROADMAP.md) and [MVP design](docs/design/COMPUTER_EXPANSION.md) before proposing a feature. For UMBRA-related ideas, read the [application concept](docs/design/UMBRA.md).
 - Keep security-related proposals fictional, closed and educational. Do not submit real targets, offensive tooling, instructions for unauthorized access or personal data.
 
 ## Changes and review
