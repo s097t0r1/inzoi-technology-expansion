@@ -36,7 +36,7 @@ Use ordinary computer actions and brief feedback. A demo here is an audiovisual 
 ## Boundaries and balance
 
 - Keep native programming, publishing and freelance work available independently. ZOnion offers leisure, learning and creative expression. Its menu contains no contract board, faction conflict or competitive progression.
-- **UMBRA access is deferred.** This design sets no invitation, prerequisite or unlock level for UMBRA.
+- **Zer0 access is deferred.** This design sets no invitation, prerequisite or unlock level for Zer0.
 - Preserve the Zoi's normal needs, schedule and ability to interrupt activities. Avoid paying for leisure or introducing a separate hacking skill.
 - Compare reading and creating with ordinary programming practice. If one activity consistently gives the best skill gains and leisure benefits for the time spent, adjust its duration or effects. Check whether players can explain why they chose one activity over another.
 
