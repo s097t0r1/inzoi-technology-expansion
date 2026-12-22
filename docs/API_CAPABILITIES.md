@@ -2,25 +2,34 @@
 
 **M00 · Windows · Reviewed 2026-12-22 · [Issue #2](https://github.com/s097t0r1/inzoi-technology-overhaul/issues/2)**
 
-The [official ModKit documentation][docs] describes a path from an empty project to a local Windows package. The open question for [POC-01](#poc-01-windows-test-plan) is whether a completely empty package can be built and applied. **No Windows experiments have run.** All nine checks in [the M00 test matrix](TECHNICAL_POC.md) remain pending.
+The [official ModKit documentation][docs] covers project creation and Windows packaging separately. The open question for [POC-01](TECHNICAL_POC.md#poc-01-windows-test-plan) is whether a completely empty package can be built and applied. **No Windows experiments have run.** All nine checks in [the M00 test matrix](TECHNICAL_POC.md) remain pending.
 
 ## Windows prerequisites
 
 - Install [inZOI through Steam][steam] for runtime tests. Add the free [inZOI ModKit][epic] to the Epic Games library, then install and launch it with the [Epic Games Launcher][install]. Confirm that the game reaches the main menu and the editor opens **My Mod Projects**.
 - Both stores list Windows 10/11, an i5-10400 or Ryzen 5 3600, 12 GB RAM, an RTX 2060 or RX 5600 XT with 6 GB VRAM, DirectX 12 and **40 GB free per installation** as minimums. Steam specifies 64-bit Windows and broadband. Reserve additional space for project files and builds. The [editor's DX11 fallback][install] changes preview lighting.
-- Use the [v0.12.0 Windows Steam build `20261201.17726.W`][patch] and [CLI and Lua changelog][changelog] as reference points. Record the actual game and ModKit build strings separately at test time. The [validation guide][errors] lists a minimum ModKit changelist of `11246` for UE 5.6+ builds. Recheck compatibility after updates.
+- Use the [v0.12.0 Windows Steam build `20261201.17726.W`][patch] and [CLI and Lua changelog][changelog] as reference points. Record the actual game and ModKit build strings separately at test time. The [validation guide][errors] lists a minimum ModKit changelist of `11246` for UE 5.6+ builds. The [v0.12.3 hotfix][hotfix] lists Windows Steam build `20261215.18070.W` and warns that patches disable mods. Check validation and activation again after updating.
 - The [project wizard][project] and [local export][export] steps use the editor. Neither guide requires a separate Unreal Engine installation, Visual Studio, Rider or a native compiler for this test.
 
 ### Codex and MCP
 
-The [official connection guide][docs] describes two local Streamable HTTP servers. Use an installed client such as Codex CLI on the Windows PC. Browser chat cannot connect directly. Each server needs its host running.
+The [official connection guide][docs] describes two local Streamable HTTP servers. Use [native Windows PowerShell][windows] and an installed Codex CLI on the same PC. Browser chat cannot connect directly. Each server needs its host running.
 
 | Server | Default endpoint | Host and purpose |
 |---|---|---|
 | `inzoi-game` | `http://localhost:11212/mcp` | Running game, inspect runtime state |
 | `inzoi-modkit` | `http://localhost:11213/mcp` | Running editor, work with projects |
 
-[Issue #1](https://github.com/s097t0r1/inzoi-technology-overhaul/issues/1) covers setup and POC-02. Record the client version, discovered tools and a read-only response for each host tested. Confirm that the client can reach each registered server. The [v0.12.0 notes][patch] describe automatic AI metadata when MCP creates or edits mods. Use the editor manually for the empty baseline.
+[Issue #1](https://github.com/s097t0r1/inzoi-technology-overhaul/issues/1) covers setup and POC-02. Check [Codex MCP configuration][codex] with `codex mcp list`. For missing entries only, the [ModKit guide][docs] gives these PowerShell commands.
+
+```powershell
+codex mcp add inzoi-game --url http://localhost:11212/mcp
+codex mcp add inzoi-modkit --url http://localhost:11213/mcp
+```
+
+In the Codex terminal UI, inspect `/mcp` for active servers. Record the client version, actual tool names and one harmless read result per host. A configured URL alone proves only registration. If Game MCP exposes command execution, compare [`environment.get_time`][time] with the clock in a running disposable save. Choose an advertised read-only editor query for ModKit MCP. The Windows host tool inventory is **UNKNOWN** until discovery.
+
+The [v0.12.0 notes][patch] describe automatic AI metadata when MCP creates or edits mods. Use the editor manually for the empty baseline.
 
 ## Scripting and UI
 
@@ -28,6 +37,18 @@ The [official connection guide][docs] describes two local Streamable HTTP server
 - **Lua.** [ModKit added a Lua editor in v0.11.0][luaRelease]. The [Lua API][lua] places script execution and override hooks on the B2 simulation side. B1 covers presentation. Check each type's override list before relying on a hook. [Validation][errors] can reject mixed `.lua` and `.luapak` files or static analysis errors.
 - **UI.** An [overlay app][ui] uses HTML, CSS, JavaScript and `uimod_manifest.json`. The [scripting guide][scripting] loads `cohtml.js` before `inzoi-sdk.js`, then handles key or game triggers with `inzoi.trigger.onActivated`. Use `inzoi.data` for queries or subscriptions and `inzoi.cli.execute` for commands. Interactive panels use `overlay` with `inzoi.view.hover` on entry and exit. Test input in the running game after editor preview.
 - **Command access.** Lua and UI JavaScript share the [game command catalog][cli] through different bindings. The [Command Finder][access] marks `Public` and `UserCheat` as callable in release builds, excludes `ScriptCheat` and warns about shipping no-ops and experimental changes. Check the individual command and handle errors. The catalog and finder list different totals, so confirm availability on the installed build.
+
+### Test methods and examples
+
+| Method | What it can establish | What remains open |
+|---|---|---|
+| [Editor preview and Trigger Simulator][workspace] | Layout, JavaScript errors and callback handling with a simulated payload. | Whether the game emits that event and routes input correctly. |
+| [Live Preview][workspace] | The running game can mount a temporary UI copy under `Mods/ModKitPreview`. | A packaged mod loading on a fresh start. End Preview and restart before measuring a local build. |
+| [Local Windows package][export] | The build can be inspected and [validated][manage] by the game. | Confirm application for the exact ID with [`mod.list_toggleable`][mods] or [runtime state][errors]. See the [POC-01 procedure](TECHNICAL_POC.md#poc-01-windows-test-plan). |
+
+The [UI guide][ui] describes Clock Widget, Mood Panel, Event Toast and Tools Demo. Start with the read-only [Hello inZOI walkthrough][scripting] for a later UI test. The [manifest reference][manifest] distinguishes `game_event` from `ui_event`. It does not establish a custom computer-action event. The [sample library][samples] also lists character and build-object projects. Local sample availability is **UNKNOWN** until installation.
+
+**COMMUNITY_REPORTED** — A [Windows Steam v0.12.2 report][report] describes a blank CurseForge browser with no mods installed. If the UI fails, record which screen failed and whether it worked before packaging. Local package loading remains a separate check.
 
 ## M00 evidence
 
@@ -45,22 +66,12 @@ Status applies only to the capability described in the evidence column. The last
 | POC-08 | New computer action | HYPOTHESIS | [List][available], [queue][execute] and [inspect][current] existing interactions. The [Data Editor][project] exposes interaction records. | Demonstrate a distinct new computer menu entry, start, cancellation and completion. Existing actions alone leave this open. |
 | POC-09 | Save-linked state | HYPOTHESIS | [`uimod.cfg_save`][cfg] writes mod configuration. [`game.list_saves`][slots] enumerates slots. Neither specifies automatic per-save storage. | Persist distinct markers in disposable saves A and B, restart and reload A, B, A. Check for leakage. |
 
-## POC-01 Windows test plan
+## Integration constraints for architecture review
 
-[Issue #6](https://github.com/s097t0r1/inzoi-technology-overhaul/issues/6) owns execution. Test whether an unmodified empty project can load from disk in a fresh game session. Keep artifacts local.
-
-1. **Establish a baseline.** Record the date, Windows build, game and ModKit versions, active mods and observation method. Back up a disposable save. Confirm that no existing mod uses `ITO_POC01`. Close the game and avoid Live Preview.
-2. **Create.** In [My Mod Projects][project], right-click and choose **Create Empty Project**. Use `ITO_POC01`, a fresh writable project folder outside the repository, author `ITO` and description `M00 empty load test`. Select **Create**. Record the generated folder name including its suffix. Add no assets, scripts, UI or data edits.
-3. **Package.** Choose [Create Local Mod Package][export] for **Windows**. If prompted, select `Documents\inZOI\Mods\Local`. The [patch notes][patch] also describe automatic output under `inZOI\Mods`. Record the actual relative path, mod ID, package result and file list. Avoid managed subfolders `InGame`, `ModKitPreview` and `88849`.
-4. **Validate and activate.** Launch inZOI. Open [Creative Mode → Mod → My Mod Management][manage] and find the exact package. Capture the build and status. If validation is required, run **Validate** and wait for **Normal**. Activate the mod, follow any restart prompt and load the disposable save.
-5. **Observe.** In the running session use a verified game command client, for example Game MCP if its discovered tools expose CLI execution. Request [`mod.list_toggleable`][mods] with no parameters. Match `mod_id` exactly and record both `enabled` (setting) and `active` (applied). Alternatively, capture an explicit [`Active` runtime state][errors] for that ID if exposed. A listing, toggle or successful build alone is insufficient.
-6. **Control and clean up.** Deactivate only the test package, restart and repeat the observation in the disposable session. Confirm it is no longer active. Restore the initial mod settings and exit without overwriting personal saves.
-
-**Pass** requires the empty project's artifact record, positive runtime evidence for its ID and a consistent disabled control. The command only covers eligible mods without assets or with only qualifying string tables. If the ID is missing or the command is unavailable, seek explicit runtime state. If that evidence is also unavailable or the control is ambiguous, record an inconclusive result.
-
-**Fail** if the game explicitly rejects the package or the target remains inactive after activation. **If blocked**, repeat the failing step once from a fresh project with a distinct name. Record the first failing stage, exact error, versions and sanitized diagnostics. Check [packaging requirements][export] and [validation errors][errors]. The furniture example mentions missing assets, so an empty export remains uncertain. A separate [Hello inZOI overlay][scripting] can test a nonempty package. Keep its result separate from the empty test.
-
-Record results using the [experiment template](TECHNICAL_POC.md#experiment-record-template) and update this register. Exclude game binaries, proprietary content, credentials and personal paths.
+- Treat character IDs as session-scoped until POC-04 tests stability. Keep per-save persistence behind a separate interface until POC-09 proves isolation. A mod configuration key alone offers no documented save lifecycle.
+- Keep UI triggers separate from simulation updates. A time read is a snapshot. Pause, speed changes and reloads need explicit tests before choosing a clock strategy.
+- **UNKNOWN** — No measured performance budget for this mod. During later Windows tests compare the same scene with the mod disabled and enabled. Record entity count, query frequency, response latency and frame times before selecting a polling interval.
+- After each game or editor update, record both builds, review the [API changes][changelog], revalidate and rerun the affected checks. Keep prior results scoped to their original builds.
 
 ## Status definitions
 
@@ -79,26 +90,33 @@ Do not upgrade a status without evidence. Distinguish negative results from miss
 [steam]: https://store.steampowered.com/app/2456740/inZOI/
 [epic]: https://store.epicgames.com/en-US/p/inzoi-modkit
 [install]: https://mod-docs.playinzoi.com/docs/modkit-docs/modkit/how-to/getting-started/01install/
+[patch]: https://playinzoi.com/en/news/11409
+[changelog]: https://mod-docs.playinzoi.com/docs/modkit-docs/changelog/0-12-0/changelog/
+[errors]: https://mod-docs.playinzoi.com/docs/modkit-docs/faq/mod-errors/
+[hotfix]: https://playinzoi.com/en/news/11509
 [project]: https://mod-docs.playinzoi.com/docs/modkit-docs/modkit/how-to/getting-started/03project/
 [export]: https://mod-docs.playinzoi.com/docs/modkit-docs/modkit/export/local/
-[manage]: https://mod-docs.playinzoi.com/docs/modkit-docs/faq/mod-page/
-[errors]: https://mod-docs.playinzoi.com/docs/modkit-docs/faq/mod-errors/
-[patch]: https://playinzoi.com/en/news/11409
+[windows]: https://developers.openai.com/codex/windows/
+[codex]: https://developers.openai.com/codex/mcp/
+[time]: https://mod-docs.playinzoi.com/docs/modkit-docs/wiki/cli/environment/environment-get-time/
 [luaRelease]: https://playinzoi.com/en/news/11172
-[changelog]: https://mod-docs.playinzoi.com/docs/modkit-docs/changelog/0-12-0/changelog/
 [lua]: https://mod-docs.playinzoi.com/docs/modkit-docs/wiki/luaapi/
 [ui]: https://mod-docs.playinzoi.com/docs/modkit-docs/modkit/project/uimod/01-overview/
 [scripting]: https://mod-docs.playinzoi.com/docs/modkit-docs/modkit/project/uimod/04-scripting/
 [cli]: https://mod-docs.playinzoi.com/docs/modkit-docs/wiki/cli/
 [access]: https://mod-docs.playinzoi.com/docs/modkit-docs/wiki/cli/commands/
+[workspace]: https://mod-docs.playinzoi.com/docs/modkit-docs/modkit/project/uimod/03-workspace/
+[manage]: https://mod-docs.playinzoi.com/docs/modkit-docs/faq/mod-page/
 [mods]: https://mod-docs.playinzoi.com/docs/modkit-docs/wiki/cli/mod/mod-list-toggleable/
+[manifest]: https://mod-docs.playinzoi.com/docs/modkit-docs/modkit/project/uimod/02-files/
+[samples]: https://mod-docs.playinzoi.com/docs/modkit-docs/resources/samples/
+[report]: https://forum.playinzoi.com/t/topic/19358
 [identity]: https://mod-docs.playinzoi.com/docs/modkit-docs/wiki/cli/entity/entity-get-possessed/
 [skills]: https://mod-docs.playinzoi.com/docs/modkit-docs/wiki/cli/skill/skill-get-all/
-[time]: https://mod-docs.playinzoi.com/docs/modkit-docs/wiki/cli/environment/environment-get-time/
 [speed]: https://mod-docs.playinzoi.com/docs/modkit-docs/wiki/cli/environment/environment-get-simulation/
 [funds]: https://mod-docs.playinzoi.com/docs/modkit-docs/wiki/cli/currency/currency-add-money/
 [available]: https://mod-docs.playinzoi.com/docs/modkit-docs/wiki/cli/interaction/interaction-list-available/
-[current]: https://mod-docs.playinzoi.com/docs/modkit-docs/wiki/cli/interaction/interaction-get-current/
 [execute]: https://mod-docs.playinzoi.com/docs/modkit-docs/wiki/cli/interaction/interaction-execute/
+[current]: https://mod-docs.playinzoi.com/docs/modkit-docs/wiki/cli/interaction/interaction-get-current/
 [cfg]: https://mod-docs.playinzoi.com/docs/modkit-docs/wiki/cli/uimod/uimod-cfg-save/
 [slots]: https://mod-docs.playinzoi.com/docs/modkit-docs/wiki/cli/game/game-list-saves/
