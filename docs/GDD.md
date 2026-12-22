@@ -28,6 +28,10 @@ A Zoi chooses a small software project, makes design and quality tradeoffs, allo
 
 The [independent developer paper prototype](INDEPENDENT_DEVELOPER.md) explores this loop for M02 ([issue #7](https://github.com/s097t0r1/inzoi-technology-overhaul/issues/7)). A Zoi can ship a small photo importer, risk an unattended release for a public show or spend a family evening on reliability. The draft separates launch credit from repeat use and lets a demonstrated technique change the next project. [D-008](DECISIONS.md) remains proposed. M00 covers feasibility and design review only.
 
+## Software engineering design (draft)
+
+The [software engineering draft](design/SOFTWARE_ENGINEERING.md) follows a solo Zoi from choosing features to supporting a released app. It separates the core loop from later ZoiStore, market and ownership mechanics. MoonChat illustrates the tradeoffs between time, reliability and operating costs. The examples are provisional and leave the M00 scope unchanged.
+
 ## References to research
 
 Software Inc., Computer Tycoon, GearCity, Startup Company, CORES Hardware Tycoon, GitHub and Kickstarter. Analyze transferable principles, not copy specific interfaces, assets or levels.
