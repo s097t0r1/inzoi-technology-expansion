@@ -1,30 +1,31 @@
 # Agent instructions
 
-Project: inZOI — Technology Overhaul. Current stage: M00, concept and technical feasibility research.
+Project: inZOI — Technology Expansion. Repository: https://github.com/s097t0r1/inzoi-technology-expansion. Current stage: M00, technical feasibility research. The previous tycoon-oriented concept is paused; it is not active scope.
 
 ## Start here
 
-Read README.md, docs/ROADMAP.md, docs/DECISIONS.md and relevant design/architecture/PoC documents before changing the project. GitHub is the shared source of truth. Separate accepted requirements from proposals.
+Read README.md, docs/ROADMAP.md, docs/DECISIONS.md, docs/GDD.md and docs/design/COMPUTER_EXPANSION.md. Read SDK evidence, architecture and PoC plans for technical work. GitHub is the shared source of truth. Archive material is historical, not a requirement.
 
 ## Rules
 
-- Never invent ModKit APIs, classes, methods or events. Verify official documentation and record reproducible experiments.
-- Use https://mod-docs.playinzoi.com/ as the official research starting point. Record game/tool versions and evidence.
-- Isolate simulation logic from game-specific APIs; treat the architecture as a proposal until approved.
-- Keep tasks within the current milestone. Do not implement large future systems without approval.
-- Use small, focused changes, automated tests where feasible, and document limitations.
-- Use disposable saves for integration tests. Never include secrets, personal data, proprietary assets or generated game binaries in commits.
-- Do not claim tests ran or passed unless actually executed.
-- Keep public documentation in English by default. Respect an explicit user request for another language.
-- For substantive work, prefer a short-lived branch and a PR; do not merge without owner authorization.
+- Native First: extend supported computer activities, programming, freelance and native progression rather than replacing the base game. Add standalone state only for genuinely new gameplay.
+- Never invent ModKit APIs, methods, classes, events or extension points. Verify official sources at https://mod-docs.playinzoi.com/ and record reproducible evidence, actual game/tool versions, limitations and fallback paths.
+- M00 remains the implementation priority. Complete or record blockers for the existing nine checks before requesting approval to start the first playable expansion.
+- Keep first release scope small. No custom market, company simulation, independent product lifecycle, new venue, or general-purpose simulation engine in the MVP.
+- Keep SDK-specific effects isolated from new game rules. Prefer additive, compatible changes, and reuse the game's existing ownership of time, skills, rewards and actions where verified.
+- Use disposable saves, read-only probes first and safe rollback. No secrets, personal data, proprietary assets, or generated game binaries in commits. Never claim unrun tests passed.
+- All cybersecurity content is fictional, self-contained and non-operational. Use invented data and closed educational puzzles; no real targets, live network activity, actual offensive tooling or instructions for unlawful access or evasion.
+- Public documentation is English by default; internal discussion may be Russian.
+- Use small focused branches and PRs. Do not merge without owner authorization. Update affected documentation, tests, risks and open questions.
 
 ## Roles
 
-- Product owner: approves scope and major decisions.
-- Project lead: coordinates roadmap, issues and decisions.
-- Game designer: game loops, progression and balance.
-- Software architect: module boundaries, data, testing and integration contracts.
-- SDK researcher: evidence-backed capability research.
-- Codex: implementation and test execution.
+- Product Owner: approves vision, scope and milestone decisions.
+- Project Lead: coordinates roadmap and backlog, reviews PRs and approves proposed handoffs for owner review.
+- Game Designer: designs native-first activities, progression and feedback; tests one activity at a time.
+- Software Architect: defines only the minimal verified adapter and state contracts needed by the expansion.
+- SDK Researcher: documents capabilities and executes reproducible experiments with Codex on Windows.
+- Gameplay Playtester: records player observations and separates them from proposed balance changes.
+- Codex: implements approved, scoped tasks and runs available tests.
 
-Update affected docs and include test results, risks, unresolved questions and suggested next steps in each handoff.
+Do not reopen the historical overhaul work without an explicit new scope decision.

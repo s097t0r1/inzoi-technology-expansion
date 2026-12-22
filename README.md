@@ -1,39 +1,37 @@
-# inZOI — Technology Overhaul
+# inZOI — Technology Expansion
 
-An unofficial community gameplay modification proposed for inZOI, focused on software engineering, hardware engineering and technology entrepreneurship.
+A community gameplay mod in development that aims to make computers, programming and technology-related activities a richer part of everyday life in inZOI.
 
-> **Status:** Concept design and technical feasibility research (Milestone M00). No playable mod or verified SDK integration exists yet.
+> **Status:** early concept and technical feasibility research (M00). No playable release yet.
 
-## Vision
+## What we want to add
 
-Make engineering a long-term life path, not simply a progress bar. Play as an independent developer, open-source maintainer or technology entrepreneur, balancing professional decisions with a Zoi's everyday life.
+- **Computer and programming activities:** new useful programs, utilities and computer interactions, using the existing Programming skill where supported.
+- **Technology freelancing:** more varied assignments, including fictional authorized software audits, diagnostics and data recovery.
+- **Cybersecurity challenges:** educational puzzles and fictional competitions (CTF) in a closed in-game setting; no real systems or operational attack tools.
+- **Hackerspace (future concept):** a community venue for learning, electronics, creative collaboration, hackathons and meeting other technology enthusiasts.
 
-Planned systems:
-- Software engineering: specialization, product design, implementation, testing, maintenance and technical debt.
-- Hardware engineering: components, embedded systems, prototypes, firmware and production.
-- ZoiHub: fictional open-source collaboration, repositories, issues, reviews and reputation.
-- ZoiStarter: fictional crowdfunding, delivery commitments and product support.
-- A technology market with competitors, demand, suppliers, product obsolescence and pricing.
-- Companies, employees, simulated investment, separate company and personal finances, and bankruptcy.
+We aim to extend the life simulator rather than replace its native careers, programming, freelance work, reward systems or daily routines. All planned features depend on what ModKit actually supports; the list is not a release promise.
 
-These are design goals, not currently implemented features. The project draws inspiration from management and tycoon games without reproducing their specific assets or interfaces.
+The first release will focus on a small set of verified computer activities. More ambitious systems will be considered only after the first playable expansion works.
 
-## Project documentation
+## Development
 
 - [Roadmap](docs/ROADMAP.md)
 - [Game design](docs/GDD.md)
+- [Computer expansion — MVP design](docs/design/COMPUTER_EXPANSION.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [SDK capability research](docs/API_CAPABILITIES.md)
 - [Technical proof of concept](docs/TECHNICAL_POC.md)
 - [Decision log](docs/DECISIONS.md)
-- [Contribution guide](CONTRIBUTING.md)
+- [Contributing](CONTRIBUTING.md)
 - [Agent instructions](AGENTS.md)
+
+Development currently targets Windows and the official [inZOI ModKit](https://mod-docs.playinzoi.com/). The runtime, implementation approach and exact initial feature list remain open until the technical experiments are complete.
 
 ## Community
 
-Ideas, constructive feedback and reproducible SDK research are welcome through [GitHub Issues](https://github.com/s097t0r1/inzoi-technology-overhaul/issues). Please check the roadmap before proposing large features.
-
-Public development is planned. The project license is pending review of the inZOI modding terms; no open-source license has yet been granted. Do not submit proprietary assets or code you cannot share.
+Ideas, feedback, and reproducible ModKit research are welcome in [GitHub Issues](https://github.com/s097t0r1/inzoi-technology-expansion/issues). See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines and [LICENSE](LICENSE) for the repository's MIT license. Third-party game assets and SDK components are not licensed by this project. Review applicable modding and distribution terms before redistributing any package.
 
 ## Disclaimer
 

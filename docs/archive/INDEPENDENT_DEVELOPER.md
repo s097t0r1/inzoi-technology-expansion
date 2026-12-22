@@ -1,6 +1,8 @@
+> **Archived — previous Technology Overhaul concept.** Retained for reference on 22 December 2026; not an active requirement, milestone or approved balance model. See the [current project roadmap](../ROADMAP.md). Original relative references below point to the historical document revisions.
+
 # Independent software developer — first playable loop
 
-**Proposal for [issue #7](https://github.com/s097t0r1/inzoi-technology-overhaul/issues/7) · M00 design review · candidate for M02.** [D-008](DECISIONS.md) remains proposed. The rules below are paper prototype assumptions. They establish neither SDK support nor implementation scope for M00.
+**Proposal for [issue #7](https://github.com/s097t0r1/inzoi-technology-expansion/issues/7) · M00 design review · candidate for M02.** [D-008](https://github.com/s097t0r1/inzoi-technology-expansion/blob/662047a421bebc3821ec17d6d2103c4977a13ded/docs/DECISIONS.md) remains proposed. The rules below are paper prototype assumptions. They establish neither SDK support nor implementation scope for M00.
 
 ## Goal and player motivation
 
@@ -16,7 +18,7 @@ One Zoi, one local photo utility, two users, one release and one follow-up. The 
 
 Use a pencil, a calendar and two folded sample cards. A facilitator can run the entire loop from this page. The smallest successful run ends with a useful club release, a request from the desk and a choice to keep the tool small. A second run can demonstrate professional progression.
 
-The [roadmap](ROADMAP.md) reserves the full product lifecycle for M02. Exclude team management, salaries, market demand, pricing, competitors, ZoiHub, hardware, research trees and crowdfunding. No background support queue or permanent career class is needed.
+The [roadmap](https://github.com/s097t0r1/inzoi-technology-expansion/blob/662047a421bebc3821ec17d6d2103c4977a13ded/docs/ROADMAP.md) reserves the full product lifecycle for M02. Exclude team management, salaries, market demand, pricing, competitors, ZoiHub, hardware, research trees and crowdfunding. No background support queue or permanent career class is needed.
 
 ## Inputs and daily life
 
@@ -125,7 +127,7 @@ Change only the card to **Retry**. The early release now earns credit with dinne
 
 ## Technical dependencies and fallback scope
 
-Consult the [capability register](API_CAPABILITIES.md) and [M00 experiments](TECHNICAL_POC.md) for current evidence. No integration is assumed here. The following fallbacks are for evaluating the design only.
+Consult the [capability register](https://github.com/s097t0r1/inzoi-technology-expansion/blob/662047a421bebc3821ec17d6d2103c4977a13ded/docs/API_CAPABILITIES.md) and [M00 experiments](https://github.com/s097t0r1/inzoi-technology-expansion/blob/662047a421bebc3821ec17d6d2103c4977a13ded/docs/TECHNICAL_POC.md) for current evidence. No integration is assumed here. The following fallbacks are for evaluating the design only.
 
 | Desired player experience | Evidence needed | If unavailable during review |
 |---|---|---|
