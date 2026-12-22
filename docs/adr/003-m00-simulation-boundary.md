@@ -1,38 +1,21 @@
-# ADR 003 — Isolate the M00 simulation step from inZOI
+# ADR 003 — Conditional isolation of custom gameplay rules
 
-**Status** — Proposed under [D-003](../DECISIONS.md). Product Owner review pending. All ModKit bindings remain provisional pending SDK Researcher confirmation.
+**Status:** Proposed reference, narrowed after the project pivot. See [D-003 and D-015](../DECISIONS.md). The first expansion does not require a general simulation core.
 
 ## Problem
 
-We need to check whether one computer action can produce a reproducible result for the right Zoi. A failed game integration should be distinguishable from a broken simulation rule.
-
-## Context and constraints
-
-[M00](../ROADMAP.md) investigates feasibility. The [nine checks](../TECHNICAL_POC.md) may succeed independently. An observable balance change, for example, says little about account ownership or retry safety. Runtime, save lifecycle and action delivery remain open. [Issue #4](https://github.com/s097t0r1/inzoi-technology-overhaul/issues/4) calls for a design only.
+If one new computer activity needs mod-owned rules that cannot be represented by native data, we must be able to test the rules without assuming an inZOI binding works. If the game can already own the action and outcome, avoid adding a duplicate simulation.
 
 ## Options
 
 | Approach | Benefit | Cost or risk |
 |---|---|---|
-| Put rules in game callbacks | Shortest path to a single integration experiment | Replays depend on the host. Callback order and UI state can silently change results. |
-| Pure transition plus a small application layer | Replays use plain data. Each adapter can be tested or disabled independently. | Requires explicit normalization and a few fake adapters. Fakes can disagree with the game. |
-| Persist an event log and build a general scheduler | Supports detailed history and autonomous activities | Requires ordering, replay and migration policies before the host's timing and storage constraints are known. |
+| Additive native data/action extension | Reuses game behavior and minimizes custom code | Depends on verified SDK extension support and compatibility |
+| Small feature rules plus application/adapter | Testable custom behavior with explicit effects | Additional normalization, state and fake adapters |
+| General event log/scheduler/engine | Potentially supports large simulations | Unjustified for first expansion; out of active scope |
 
-## Recommendation and rationale
+## Recommendation
 
-Choose the pure transition. Pass values in, return state and facts, and keep effects in the application. The [worked example and contracts](../ARCHITECTURE.md) exercise identity, elapsed time, cancellation and restore without coupling those concerns to a funds write. A small snapshot is sufficient because the probe deliberately drops unfinished work on reload.
+Prefer verified native mechanics. Use plain-value deterministic transitions and a small adapter only if required by a custom feature. Keep effects and persistence outside those rules, and avoid duplicate native rewards or skill progression. Choose the approach after the [M00 experiments](../TECHNICAL_POC.md), not on this ADR alone.
 
-## Incremental plan and dependencies
-
-1. **M00 design.** Review the contracts, failure behavior and standalone cases. No production modules or runtime selection.
-2. **M00 evidence.** After environment setup and minimal loading checks, the SDK Researcher and Codex can run [the individual probes](https://github.com/s097t0r1/inzoi-technology-overhaul/issues/8). Record unsupported paths and blockers in the [register](../API_CAPABILITIES.md). A synthetic action or in-memory store leaves its game check open.
-3. **M01, conditional on the milestone decision.** Implement the pure step and fake suite first. Substitute verified adapters one at a time, starting with read-only observations. Compare recorded inputs against standalone replay before enabling writes.
-
-## Risks and verification criteria
-
-- **Unstable identity or restore point.** Keep state session-only until two actors and two saves remain distinct after reload and rollback.
-- **Ambiguous time or action order.** Verify pause, speed changes, cancellation and duplicate completion. Reject ambiguous attempts even if that loses provisional progress.
-- **Uncertain financial outcome.** Simulate a lost response. Verify one submission and no replay after restore. Keep live writes isolated from gameplay.
-- **Fake adapter drift.** Compare each verified game trace with the corresponding fixture. Revise the contract if the adapter cannot supply its inputs reliably.
-
-The Project Lead and Product Owner can review each fallback against the M00 exit gate. Approval of this design alone cannot establish SDK feasibility.
+Validate actor, attempt, action and save scope; treat unknown outputs as unavailable, handle cancellation and stale results, and never retry uncertain mutations. Preserve the earlier worked example as a [historical technical reference](../archive/README.md). Current contracts and compatibility conditions are in [ARCHITECTURE.md](../ARCHITECTURE.md).

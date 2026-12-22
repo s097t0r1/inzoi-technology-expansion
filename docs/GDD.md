@@ -1,35 +1,48 @@
-# Game design document — concept draft
+# Game design — Technology Expansion
+
+**Status:** direction approved; specific rules, implementations and balance are drafts. See [DECISIONS.md](DECISIONS.md).
 
 ## Vision
 
-Technology Overhaul extends inZOI with long-term engineering careers, independent product development, open collaboration and simulated business management.
+Expand what a Zoi can do with technology while preserving the sense of living in a city, maintaining relationships and choosing how to spend time. The computer should offer more useful and interesting activities, not become an entirely separate management game.
 
-## Design pillars
+### Design principles
 
-- Meaningful engineering decisions and consequences rather than progress bars alone.
-- Multiple viable strategies; no universally optimal path.
-- Autonomous competitors and open projects.
-- Personal and company finances remain separate.
-- Failure and recovery are possible.
-- Professional progress connects to a character's needs, personality, family and daily life.
-- Independent engineers, maintainers and entrepreneurs should be equally valid paths.
+- Reuse native programming, freelance, career, time, skills and rewards where the SDK permits extension. Do not recreate existing gameplay by default.
+- Every new activity should add a distinct reason to use the computer or learn a skill.
+- Preserve ordinary life: the base game handles needs, interruptions, schedules and relationships. Avoid duplicating them in a mod panel.
+- Make choices understandable to non-programmers. Prefer small decisions, visible feedback and clear prerequisites over repetitive minigames.
+- Add new systems incrementally and validate one activity end-to-end before adding more.
+- Cybersecurity content is fictional, educational and self-contained, not a simulation of real-world unauthorized access.
 
-## Planned systems
+## Core activity loop
 
-- Software: backend, frontend, systems, mobile, games and DevOps; design, implementation, tests, release, maintenance and technical debt.
-- Hardware: electronics, microcontrollers, embedded systems, PCB design, robotics, components and prototyping.
-- ZoiHub and open hardware: fictional repositories, issues, reviews, contributors, maintainers, schematics and firmware.
-- ZoiStarter: fictional crowdfunding and fulfillment.
-- Companies and markets: autonomous participants, buyer segments, suppliers, prices, obsolescence and competition.
+1. Use a computer and inspect the new available activity.
+2. Choose an activity, review skill prerequisites, expected time and outcome.
+3. Let the Zoi perform the activity within the normal life schedule.
+4. Show completion, cancellation or failure and visible results. Use existing progression/reward paths only if verified.
+5. Return control to the native game; the player chooses whether and when to repeat or try a different activity.
 
-## First playable slice (proposed)
+Detailed M01 candidates and acceptance criteria: [Computer & Programming Expansion](design/COMPUTER_EXPANSION.md).
 
-A Zoi chooses a small software project, makes design and quality tradeoffs, allocates work sessions around daily needs, tests and publishes it, then responds to feedback and maintenance. A simple outcome/reward model precedes full market simulation.
+## Design directions
 
-The [independent developer paper prototype](INDEPENDENT_DEVELOPER.md) explores this loop for M02 ([issue #7](https://github.com/s097t0r1/inzoi-technology-overhaul/issues/7)). A Zoi can ship a small photo importer, risk an unattended release for a public show or spend a family evening on reliability. The draft separates launch credit from repeat use and lets a demonstrated technique change the next project. [D-008](DECISIONS.md) remains proposed. M00 covers feasibility and design review only.
+### Computer and programming (M01)
 
-## References to research
+Extend existing computer interactions and the native Programming skill. Candidate types include small local utilities, diagnostics, creative tools and data-management programs. Determine whether official extension mechanisms allow new types within the native creation/publishing flow. Do not introduce a second product catalog or payment system merely to add a program.
 
-Software Inc., Computer Tycoon, GearCity, Startup Company, CORES Hardware Tycoon, GitHub and Kickstarter. Analyze transferable principles, not copy specific interfaces, assets or levels.
+### Technology freelancing and educational challenges (M02, proposed)
 
-Detailed rules, formulas, UI and balance are not yet approved. Document alternatives and test assumptions before implementation.
+Fictional authorized software audits, diagnostics and data recovery assignments can complement the native freelance system if integration is feasible. Closed CTF-style logic puzzles use invented examples and feedback. Keep unrelated native professions unchanged. A fictional narrative mystery (working title Umbra) could explore technology-related dilemmas and story consequences, but is uncommitted, non-operational and outside the initial release.
+
+### Hackerspace (M03, concept only)
+
+A friendly community setting for computer workspaces, electronics, maker equipment, study, lectures, hackathons, educational challenges and collaboration. Explore using existing community locations first. A new venue, membership model or management gameplay is conditional on feasibility and a separate scope decision.
+
+## Out of scope
+
+Full replacement of programming careers, lifecycle simulation, ZoiHub, ZoiStore, company management, market competitors, hardware production chains and crowdfunding are not active roadmap items. The [historical designs](archive/README.md) remain available but do not define the new project.
+
+## Evidence and open questions
+
+The [base-game v0.8.0 notes](https://playinzoi.com/en/news/9960) describe IT careers, team projects, freelance licensing and publication. This documents baseline gameplay, not the SDK's ability to extend it. See the [capability register](API_CAPABILITIES.md) and [PoC plan](TECHNICAL_POC.md). Exact feature list, interaction duration, skill requirements, failure behavior, reward ownership and progression remain design questions to settle after M00.

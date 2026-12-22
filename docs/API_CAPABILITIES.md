@@ -1,8 +1,8 @@
 # SDK capability register
 
-**M00 · Windows · Reviewed 2026-12-22 · [Issue #2](https://github.com/s097t0r1/inzoi-technology-overhaul/issues/2)**
+**Technology Expansion · M00 · Windows · Research reviewed 2026-12-22 · [Issue #2](https://github.com/s097t0r1/inzoi-technology-expansion/issues/2)**
 
-The [official ModKit documentation][docs] covers project creation and Windows packaging separately. The open question for [POC-01](TECHNICAL_POC.md#poc-01-windows-test-plan) is whether a completely empty package can be built and applied. **No Windows experiments have run.** All nine checks in [the M00 test matrix](TECHNICAL_POC.md) remain pending.
+The [official ModKit documentation][docs] covers project creation and Windows packaging separately. The open question for [POC-01](TECHNICAL_POC.md#poc-01-windows-test-plan) is whether a completely empty package can be built and applied. **No Windows experiments have run.** All nine checks in [the M00 test matrix](TECHNICAL_POC.md) remain pending. This register retains existing research after the project pivot; no experimental status has changed.
 
 ## Windows prerequisites
 
@@ -20,7 +20,7 @@ The [official connection guide][docs] describes two local Streamable HTTP server
 | `inzoi-game` | `http://localhost:11212/mcp` | Running game, inspect runtime state |
 | `inzoi-modkit` | `http://localhost:11213/mcp` | Running editor, work with projects |
 
-[Issue #1](https://github.com/s097t0r1/inzoi-technology-overhaul/issues/1) covers setup and POC-02. Check [Codex MCP configuration][codex] with `codex mcp list`. For missing entries only, the [ModKit guide][docs] gives these PowerShell commands.
+[Issue #1](https://github.com/s097t0r1/inzoi-technology-expansion/issues/1) covers setup and POC-02. Check [Codex MCP configuration][codex] with `codex mcp list`. For missing entries only, the [ModKit guide][docs] gives these PowerShell commands.
 
 ```powershell
 codex mcp add inzoi-game --url http://localhost:11212/mcp
@@ -65,6 +65,18 @@ Status applies only to the capability described in the evidence column. The last
 | POC-07 | Household funds | DOCUMENTED | [`currency.add_money`][funds] is a `UserCheat` command targeting the current household. | In a backed-up disposable save, compare the balance before and after one small addition. Personal and company accounts remain unproven. |
 | POC-08 | New computer action | HYPOTHESIS | [List][available], [queue][execute] and [inspect][current] existing interactions. The [Data Editor][project] exposes interaction records. | Demonstrate a distinct new computer menu entry, start, cancellation and completion. Existing actions alone leave this open. |
 | POC-09 | Save-linked state | HYPOTHESIS | [`uimod.cfg_save`][cfg] writes mod configuration. [`game.list_saves`][slots] enumerates slots. Neither specifies automatic per-save storage. | Persist distinct markers in disposable saves A and B, restart and reload A, B, A. Check for leakage. |
+
+## Native-first expansion research (proposed)
+
+The [official v0.8.0 gameplay notes](https://playinzoi.com/en/news/9960) establish native IT careers, team projects, freelance assignments/licenses and publication rewards; they do not document APIs to add new program types, licenses or assignments. Inspect the current installed build. During existing POC-08, compare a standard computer action with a distinct additive extension. During POC-05, record actual existing skill IDs/levels from the test character. Do not add new mandatory M00 checks.
+
+Post-M00 research candidates (all **UNKNOWN** until investigated in scope):
+- Additive program types and interaction categories; distinguish modifying an existing record from registering a new one.
+- Native skill progression and animation reuse; distinguish a read from a safe, supported write.
+- Native publication/reward ownership and freelance extension; avoid duplicate credit or conflicting overrides.
+- Venue and group-event support for a future Hackerspace concept.
+
+A documented data editor or command to execute an existing action does not prove any of these additive extension mechanisms. Choose the smallest useful supported path for M01 and leave unneeded capabilities deferred.
 
 ## Integration constraints for architecture review
 
