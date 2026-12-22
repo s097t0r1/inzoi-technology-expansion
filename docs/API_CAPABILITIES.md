@@ -74,6 +74,7 @@ Post-M00 research candidates (all **UNKNOWN** until investigated in scope):
 - Additive program types and interaction categories; distinguish modifying an existing record from registering a new one.
 - Native skill progression and animation reuse; distinguish a read from a safe, supported write.
 - Native publication/reward ownership and freelance extension; avoid duplicate credit or conflicting overrides.
+- Dedicated in-game application access for [UMBRA](design/UMBRA.md): reuse evidence from POC-03, POC-04, POC-05, POC-08 and POC-09; check whether the installed build supports an independent app entry and a reliable return to normal gameplay. The documented overlay is not proof of registration inside native computer menus. Review native reward support only if needed in approved scope.
 - Venue and group-event support for a future Hackerspace concept.
 
 A documented data editor or command to execute an existing action does not prove any of these additive extension mechanisms. Choose the smallest useful supported path for M01 and leave unneeded capabilities deferred.

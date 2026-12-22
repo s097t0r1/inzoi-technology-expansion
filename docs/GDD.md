@@ -31,9 +31,13 @@ Detailed M01 candidates and acceptance criteria: [Computer & Programming Expansi
 
 Extend existing computer interactions and the native Programming skill. Candidate types include small local utilities, diagnostics, creative tools and data-management programs. Determine whether official extension mechanisms allow new types within the native creation/publishing flow. Do not introduce a second product catalog or payment system merely to add a program.
 
-### Technology freelancing and educational challenges (M02, proposed)
+### Technology freelancing and cybersecurity (M02, proposed)
 
-Fictional authorized software audits, diagnostics and data recovery assignments can complement the native freelance system if integration is feasible. Closed CTF-style logic puzzles use invented examples and feedback. Keep unrelated native professions unchanged. A fictional narrative mystery (working title Umbra) could explore technology-related dilemmas and story consequences, but is uncommitted, non-operational and outside the initial release.
+Fictional authorized software audits, diagnostics and data recovery assignments can complement the native freelance system if integration is feasible. Closed CTF-style logic puzzles use invented examples and feedback. Keep unrelated native professions unchanged.
+
+### UMBRA (M02, planned concept)
+
+UMBRA is a distinct in-game cybersecurity freelance platform and social community, not a standalone story or minigame. Zois can browse fictional contracts, develop their professional profiles, review their completed work and, in later increments, interact with fictional community members. Assignments represent authorized work or closed educational challenges and resolve through abstract game activities. The ordinary freelance service and UMBRA should remain distinct without duplicating rewards or skill progression. A contract board, profile and history are the proposed first slice; community discussions and other social functions are future candidates. See [UMBRA design](design/UMBRA.md).
 
 ### Hackerspace (M03, concept only)
 

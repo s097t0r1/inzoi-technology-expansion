@@ -8,6 +8,7 @@ A community gameplay mod in development that aims to make computers, programming
 
 - **Computer and programming activities:** new useful programs, utilities and computer interactions, using the existing Programming skill where supported.
 - **Technology freelancing:** more varied assignments, including fictional authorized software audits, diagnostics and data recovery.
+- **UMBRA (planned):** a separate fictional in-game application for cybersecurity freelance contracts and a community of technology enthusiasts, with profiles, reputation and contract history. All assignments use invented game data and abstract in-game outcomes.
 - **Cybersecurity challenges:** educational puzzles and fictional competitions (CTF) in a closed in-game setting; no real systems or operational attack tools.
 - **Hackerspace (future concept):** a community venue for learning, electronics, creative collaboration, hackathons and meeting other technology enthusiasts.
 
@@ -20,6 +21,7 @@ The first release will focus on a small set of verified computer activities. Mor
 - [Roadmap](docs/ROADMAP.md)
 - [Game design](docs/GDD.md)
 - [Computer expansion — MVP design](docs/design/COMPUTER_EXPANSION.md)
+- [UMBRA — application concept](docs/design/UMBRA.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [SDK capability research](docs/API_CAPABILITIES.md)
 - [Technical proof of concept](docs/TECHNICAL_POC.md)

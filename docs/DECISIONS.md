@@ -20,7 +20,10 @@ Current project: Technology Expansion. Strategic decisions are distinct from ver
 | D-019 | Accepted | Rename and refocus the project as Technology Expansion. Pause the overhaul vision and its milestone sequence; focus on computer/programming expansion and later technology activities. |
 | D-020 | Proposed | Use the reset milestone sequence M00–M04 and provisional release labels; owner reviews exact M01 feature list after the PoC. |
 | D-021 | Proposed | Keep technology freelancing and fictional educational cybersecurity challenges as a later increment, not a prerequisite for the first release. |
+| D-022 | Accepted (concept only) | UMBRA is a separate fictional in-game cybersecurity contract application and potential social community, not a narrative-only mystery or minigame. [Concept](design/UMBRA.md). Its exact feature set, M02 delivery, balance and integration remain proposed. |
 
 D-019 records the Product Owner's direction on 22 December 2026. D-015 remains accepted. D-016 and D-017 are replaced in practice by the reset; the former proposals and decisions remain accessible in [archive/README.md](archive/README.md).
+
+D-022 records the Product Owner's clarification on 22 December 2026. It refines D-021 without changing the M00 gate or approving production work. The first UMBRA slice and deferred social features are planning recommendations.
 
 No new SDK capability has been experimentally confirmed by the pivot. Do not approve specific APIs, game balance, detailed feature counts or release dates without evidence and a scope decision. Preserve historical context when recording changes.
