@@ -35,9 +35,9 @@ Extend existing computer interactions and the native Programming skill. Candidat
 
 Fictional authorized software audits, diagnostics and data recovery assignments can complement the native freelance system if integration is feasible. Closed CTF-style logic puzzles use invented examples and feedback. Keep unrelated native professions unchanged.
 
-### UMBRA (M02, planned concept)
+### Zer0 (M02, planned concept)
 
-UMBRA is a distinct in-game cybersecurity freelance platform and social community, not a standalone story or minigame. Zois can browse fictional contracts, develop their professional profiles, review their completed work and, in later increments, interact with fictional community members. Assignments represent authorized work or closed educational challenges and resolve through abstract game activities. The ordinary freelance service and UMBRA should remain distinct without duplicating rewards or skill progression. A contract board, profile and history are the proposed first slice; community discussions and other social functions are future candidates. See [UMBRA design](design/UMBRA.md).
+Zer0 is a distinct in-game cybersecurity freelance platform and social community, not a standalone story or minigame. Zois can browse fictional contracts, develop their professional profiles, review their completed work and, in later increments, interact with fictional community members. Assignments represent authorized work or closed educational challenges and resolve through abstract game activities. The ordinary freelance service and Zer0 should remain distinct without duplicating rewards or skill progression. A contract board, profile and history are the proposed first slice; community discussions and other social functions are future candidates. See [Zer0 design](design/ZER0.md).
 
 ### Hackerspace (M03, concept only)
 

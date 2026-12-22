@@ -6,7 +6,7 @@
 |---|---|---|---|
 | M00 | Technical proof of concept | Existing nine checks have evidence or documented blockers; establish which native paths can be extended and agree a viable fallback or pivot | 0.0.x |
 | M01 | Computer & Programming Expansion | Small first playable set of verified computer activities/programs; at least one complete interaction with clear outcome, correct actor, cancellation and compatibility; use native skill progression where supported | 0.1.0 |
-| M02 | Technology Freelancing, Cybersecurity & UMBRA | A limited set of fictional authorized assignments and/or closed educational puzzles; a proposed first UMBRA application slice (contracts, profile, history) if supported; native freelance integration only if verified | 0.2.x |
+| M02 | Technology Freelancing, Cybersecurity & Zer0 | A limited set of fictional authorized assignments and/or closed educational puzzles; a proposed first Zer0 application slice (contracts, profile, history) if supported; native freelance integration only if verified | 0.2.x |
 | M03 | Community Technology Activities | Investigate and prototype the Hackerspace concept, shared learning, electronics and fictional competitions only if venue/event APIs or an existing-location fallback are viable | 0.3.x, conditional |
 | M04 | Stabilization & Public Release | Playtest, fix regressions, review compatibility and distribution requirements, document installation and supported versions | TBD |
 
@@ -27,11 +27,11 @@ After M00, select the simplest supported way to add an interaction. Prefer an ad
 
 Candidate: one small useful program or technology activity with a meaningful user-facing result and verified native skill integration if feasible. The exact list, duration, rewards and progression depend on the installed build and a short playtest.
 
-Out of M01: UMBRA, full freelance platform, elaborate progression, real-world security tooling, venue creation, company/market simulation, and replacement of native programming.
+Out of M01: Zer0, full freelance platform, elaborate progression, real-world security tooling, venue creation, company/market simulation, and replacement of native programming.
 
 ## Later design gates
 
-- M02: validate how assignments can coexist with native freelance and career mechanics. Scope [UMBRA](design/UMBRA.md) as a separate in-game contract application, with an optional later social community increment. Use only fictional authorized assignments, invented game data and non-operational educational challenges. Custom application entry, activity completion and character/save isolation must be verified before implementation. Social features may move to a later increment; no change to M00 or M01 exit criteria.
+- M02: validate how assignments can coexist with native freelance and career mechanics. Scope [Zer0](design/ZER0.md) as a separate in-game contract application, with an optional later social community increment. Use only fictional authorized assignments, invented game data and non-operational educational challenges. Custom application entry, activity completion and character/save isolation must be verified before implementation. Social features may move to a later increment; no change to M00 or M01 exit criteria.
 - M03: investigate existing locations, group events and interactive equipment before proposing a new venue. A venue and membership business are optional; they are not required to ship M01 or M02.
 - M04: prioritize compatibility, quality and documentation over feature count. A playable preview may be shared earlier after required checks and distribution review.
 
