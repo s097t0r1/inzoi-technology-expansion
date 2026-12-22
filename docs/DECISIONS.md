@@ -4,7 +4,7 @@
 |---|---|---|
 | D-001 | Accepted | Pursue public development and an open-source project, with licensing review before granting a license. |
 | D-002 | Accepted | Use the GitHub repository as shared project documentation and backlog, with Codex for code and test work. |
-| D-003 | Proposed | Separate simulation core from inZOI via adapters. |
+| D-003 | Proposed | [Separate simulation core from inZOI via adapters](adr/003-m00-simulation-boundary.md). |
 | D-004 | Proposed | Prioritize M00 before full implementation; explore gameplay in parallel. |
 | D-005 | Proposed | English public documentation, Russian internal discussions. |
 | D-006 | Proposed | MIT license, subject to review of applicable terms and owner approval. |
