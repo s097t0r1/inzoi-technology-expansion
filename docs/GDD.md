@@ -39,6 +39,10 @@ Fictional authorized software audits, diagnostics and data recovery assignments 
 
 A friendly community setting for computer workspaces, electronics, maker equipment, study, lectures, hackathons, educational challenges and collaboration. Explore using existing community locations first. A new venue, membership model or management gameplay is conditional on feasibility and a separate scope decision.
 
+### ZOnion (later concept)
+
+At Programming level 3, a Zoi receives an immediate invitation from Anonymous to install a fictional darknet browser. Installation is optional and follows that Zoi across computers. **Use ZOnion** offers seven social, creative and leisure activities, from chatting on IRC to making audiovisual demos. See [ZOnion activities and access rules](design/ZONION.md) for the proposed effects, feasibility questions and scope boundaries.
+
 ## Out of scope
 
 Full replacement of programming careers, lifecycle simulation, ZoiHub, ZoiStore, company management, market competitors, hardware production chains and crowdfunding are not active roadmap items. The [historical designs](archive/README.md) remain available but do not define the new project.
