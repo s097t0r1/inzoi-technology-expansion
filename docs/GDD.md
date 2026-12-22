@@ -26,6 +26,8 @@ Technology Overhaul extends inZOI with long-term engineering careers, independen
 
 A Zoi chooses a small software project, makes design and quality tradeoffs, allocates work sessions around daily needs, tests and publishes it, then responds to feedback and maintenance. A simple outcome/reward model precedes full market simulation.
 
+The [independent developer paper prototype](INDEPENDENT_DEVELOPER.md) explores this loop for M02 ([issue #7](https://github.com/s097t0r1/inzoi-technology-overhaul/issues/7)). A Zoi can ship a small photo importer, risk an unattended release for a public show or spend a family evening on reliability. The draft separates launch credit from repeat use and lets a demonstrated technique change the next project. [D-008](DECISIONS.md) remains proposed. M00 covers feasibility and design review only.
+
 ## References to research
 
 Software Inc., Computer Tycoon, GearCity, Startup Company, CORES Hardware Tycoon, GitHub and Kickstarter. Analyze transferable principles, not copy specific interfaces, assets or levels.
