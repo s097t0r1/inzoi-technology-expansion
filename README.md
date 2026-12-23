@@ -1,5 +1,7 @@
 # inZOI — Technology Expansion
 
+![A Zoi creating software at a computer in a cozy apartment](assets/branding/readme-hero.png)
+
 A community gameplay mod in development that aims to make computers, programming and technology-related activities a richer part of everyday life in inZOI.
 
 > **Status:** early concept and technical feasibility research (M00). No playable release yet.
