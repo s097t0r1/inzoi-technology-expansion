@@ -1,6 +1,6 @@
 # Game design — Technology Expansion
 
-**Status:** direction approved; specific rules, implementations and balance are drafts. See [DECISIONS.md](DECISIONS.md).
+**Status.** The owner selected the A06 and A10 gameplay targets in [D-023](DECISIONS.md). Implementation feasibility and release scope remain under review.
 
 ## Vision
 
@@ -29,9 +29,9 @@ Detailed M01 candidates and acceptance criteria: [Computer & Programming Expansi
 
 ### Computer and programming (M01)
 
-Extend existing computer interactions and the native Programming skill. Candidate types include small local utilities, diagnostics, creative tools and data-management programs. Determine whether official extension mechanisms allow new types within the native creation/publishing flow. Do not introduce a second product catalog or payment system merely to add a program.
+Extend existing computer interactions and the native Programming skill. Candidate types include small local utilities, diagnostic software, creative tools and data-management programs. Determine whether official extension mechanisms allow new types within the native creation/publishing flow. Do not introduce a second product catalog or payment system merely to add a program.
 
-The [technical specification for programmer activities and programs](design/PROGRAMMER_ACTIVITIES.md) lists candidate interactions and software projects, proposed skill requirements and acceptance tests. It proposes a single diagnostic activity for the first playtest after M00.
+The [programmer catalog](design/PROGRAMMER_ACTIVITIES.md) includes [ZoiCode challenges](design/A06_ZOICODE.md), [answers on ZOverflow](design/A10_ZOVERFLOW.md), contributions to ZoiHub projects and 27 program types. The first proposed playtest after M00 covers just ZoiCode.
 
 ### Technology freelancing and cybersecurity (M02, proposed)
 
@@ -51,8 +51,8 @@ At Programming level 3, a Zoi receives an immediate invitation from Anonymous to
 
 ## Out of scope
 
-Full replacement of programming careers, lifecycle simulation, ZoiHub, ZoiStore, company management, market competitors, hardware production chains and crowdfunding are not active roadmap items. The [historical designs](archive/README.md) remain available but do not define the new project.
+Full replacement of programming careers, lifecycle simulation, the full ZoiHub repository platform, ZoiStore, company management, market competitors, hardware production chains and crowdfunding are not active roadmap items. The [historical designs](archive/README.md) remain available but do not define the new project.
 
 ## Evidence and open questions
 
-The [base-game v0.8.0 notes](https://playinzoi.com/en/news/9960) describe IT careers, team projects, freelance licensing and publication. This documents baseline gameplay, not the SDK's ability to extend it. See the [capability register](API_CAPABILITIES.md) and [PoC plan](TECHNICAL_POC.md). Exact feature list, interaction duration, skill requirements, failure behavior, reward ownership and progression remain design questions to settle after M00.
+The [base-game v0.8.0 notes](https://playinzoi.com/en/news/9960) describe IT careers, team projects, freelance licensing and publication. This documents baseline gameplay, not the SDK's ability to extend it. See the [capability register](API_CAPABILITIES.md) and [PoC plan](TECHNICAL_POC.md). Validate the selected gameplay targets against observed behavior before committing to a release.

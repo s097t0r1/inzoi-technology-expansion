@@ -1,29 +1,23 @@
 # Computer & Programming Expansion — first playable design
 
-**M01 candidate, draft.** The project direction is approved; no particular interaction, value or implementation is approved yet. M00 experiments remain first.
+**M01 candidate.** [D-023](../DECISIONS.md) records the selected gameplay targets. Implementation depends on M00 review.
 
 ## Player experience
 
 A Zoi already has a computer, everyday obligations and possibly a programming-related career. The player can choose a new activity that offers something distinct from the existing game. The Zoi completes the activity as part of normal gameplay, receives an understandable result, and returns to normal life.
 
-## Candidate activities
+## Proposed first test
 
-| Idea | Added player choice | Possible outcome | Dependency |
-|---|---|---|---|
-| Create a small utility | Select a simple purpose from a limited catalog | Completed fictional program or a result shown in the game's existing workflow | New native program type or verified additive activity |
-| Run fictional diagnostics | Choose what to check in a simulated sample | Readable report, optional follow-up | New computer interaction or overlay |
-| Organize or recover fictional data | Select a harmless in-game task and review outcome | Completed task, clear feedback | Same interaction mechanism; no real filesystem access |
+Test [A06 — ZoiCode](A06_ZOICODE.md) alone first, subject to the M00 decision. Verify the Programming requirement, duration, XP and emotional effects through native feedback. Check cancellation before testing repeated runs.
 
-Start with one of these, not all three. Evaluate the installed game first so an activity never duplicates a native option without adding value. All input and output is fictional game content.
-
-See the [technical specification](PROGRAMMER_ACTIVITIES.md) for individual activities, software project briefs and acceptance tests. The proposed first test is A01, a short diagnostic exercise with a sample report. The remaining entries are candidates for later review.
+The [catalog](PROGRAMMER_ACTIVITIES.md) also contains [A10 — ZOverflow](A10_ZOVERFLOW.md), A11 contributions to ZoiHub projects and 27 program types. Validate one action at a time. Compare against the unmodified game before introducing an addition.
 
 ## Interaction lifecycle
 
 - Entry: use the native computer menu or verified overlay access. Display available choices and prerequisites.
 - Start: bind to the correct Zoi and context. A click alone is not proof that work started.
 - Work: prefer native action lifecycle and game time. The activity must coexist with interruptions and player control.
-- End: distinguish completion, cancellation, failure and unavailable capability. Show a short result and avoid awarding the outcome twice.
+- End: distinguish completion, cancellation, failure and unavailable capability. Use native feedback for A06 and A10. Avoid duplicate rewards.
 - Repeat: verify another use and any native skill/reward progression. A missing native API does not justify an artificial second skill or financial system.
 
 If native Programming is available, reuse it for eligibility/progression only after evidence; any new skill mutation needs its own read-back test. Do not choose a parallel skill system automatically.
@@ -44,4 +38,4 @@ Native freelance extension, different programs/levels, educational competitions,
 
 ## Next steps
 
-Finish M00, select the smallest confirmed extension path and produce a short implementation issue with version, dependencies, scope and test evidence requirements. Playtest that activity before increasing the catalog. Do not freeze formulas, thresholds, durations or rewards before evidence.
+Finish M00, select the smallest confirmed extension path and produce a short implementation issue with version, dependencies, scope and test evidence requirements. Playtest that activity before increasing the catalog. Report any mismatch between the design targets and observed behavior for owner review.
