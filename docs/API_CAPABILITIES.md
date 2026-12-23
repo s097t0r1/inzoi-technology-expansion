@@ -2,7 +2,7 @@
 
 **Technology Expansion · M00 · Windows · Research reviewed 2026-12-22 · [Issue #2](https://github.com/s097t0r1/inzoi-technology-expansion/issues/2)**
 
-The [official ModKit documentation][docs] covers project creation and Windows packaging separately. The open question for [POC-01](TECHNICAL_POC.md#poc-01-windows-test-plan) is whether a completely empty package can be built and applied. **No Windows experiments have run.** All nine checks in [the M00 test matrix](TECHNICAL_POC.md) remain pending. This register retains existing research after the project pivot; no experimental status has changed.
+The [official ModKit documentation][docs] covers project creation and Windows packaging separately. The Windows test for [POC-01](TECHNICAL_POC.md#poc-01-windows-test-plan) found that ModKit rejects a completely empty package. Windows results are available for POC-01 and POC-02. POC-03 passed an owner-run in-game check. POC-04 and POC-05 have single-Zoi results. POC-06 passed the Game MCP clock checks. POC-08 passed on the tested all-in-one computer. POC-07 verified the current household balance change. POC-09 found that UI mod configuration is shared across saves. See [the M00 experiment record](TECHNICAL_POC.md#poc-01-windows-test-plan).
 
 ## Windows prerequisites
 
@@ -54,17 +54,17 @@ The [UI guide][ui] describes Clock Widget, Mood Panel, Event Toast and Tools Dem
 
 Status applies only to the capability described in the evidence column. The last column lists proposed tests or unresolved assumptions.
 
-| ID | Capability | Status | Official evidence | Still to verify |
+| ID | Capability | Status | Official evidence | Observations and remaining checks |
 |---|---|---|---|---|
-| POC-01 | Minimal project | DOCUMENTED | [Empty project][project], [Windows export][export] and [activation][manage] are documented separately. | Can an empty package reach `active: true`? |
-| POC-02 | Codex connection | DOCUMENTED | [Local MCP hosts and Codex setup][docs] | Discover tools and obtain a harmless response. |
-| POC-03 | Custom UI | DOCUMENTED | [Triggered overlay and input handling][scripting] | Open a panel in-game, interact and return input to the world. |
-| POC-04 | Character identity | DOCUMENTED | [`entity.get_possessed`][identity] returns the controlled Zoi's `entity_id`. | Switch between two Zois and compare IDs after reload before using them as durable keys. |
-| POC-05 | Existing skills | DOCUMENTED | [`skill.get_all`][skills] accepts an optional entity ID and returns skill IDs, names and levels. | Compare levels with the game's UI for both Zois. |
-| POC-06 | Game clock | DOCUMENTED | [`environment.get_time`][time] reads B1 day and time. [`environment.get_simulation`][speed] exposes B2 pause and speed. | Compare samples during play, pause and speed changes. Check for drift. |
-| POC-07 | Household funds | DOCUMENTED | [`currency.add_money`][funds] is a `UserCheat` command targeting the current household. | In a backed-up disposable save, compare the balance before and after one small addition. Personal and company accounts remain unproven. |
-| POC-08 | New computer action | HYPOTHESIS | [List][available], [queue][execute] and [inspect][current] existing interactions. The [Data Editor][project] exposes interaction records. | Demonstrate a distinct new computer menu entry, start, cancellation and completion. Existing actions alone leave this open. |
-| POC-09 | Save-linked state | HYPOTHESIS | [`uimod.cfg_save`][cfg] writes mod configuration. [`game.list_saves`][slots] enumerates slots. Neither specifies automatic per-save storage. | Persist distinct markers in disposable saves A and B, restart and reload A, B, A. Check for leakage. |
+| POC-01 | Minimal project | BLOCKED at empty packaging in the tested build | [Empty project][project], [Windows export][export] and [activation][manage] are documented separately. | The owner confirmed the packaged Hello inZOI fallback worked and its panel was absent after disable and restart. Empty packages were rejected before runtime. |
+| POC-02 | Codex connection | Verified ModKit MCP and direct Game MCP reads | [Local MCP hosts and Codex setup][docs] | Both servers answered read-only requests. Game MCP was tested over local HTTP. |
+| POC-03 | Custom UI | Verified in-game by the owner | [Triggered overlay and input handling][scripting] | F2 opened and closed the panel. Two clicks advanced the counter to 2. Camera and object controls worked after closing. |
+| POC-04 | Character identity | Verified across one reload for one Zoi | [`entity.get_possessed`][identity] returns the controlled Zoi's `entity_id`. | Switch between two Zois and compare IDs after reload before using them as durable keys. |
+| POC-05 | Existing skills | Programming level matched for one Zoi | [`skill.get_all`][skills] accepts an optional entity ID and returns skill IDs, names and levels. | Compare levels with the game's UI for both Zois. |
+| POC-06 | Game clock | Verified through Game MCP on Pause, Normal and Fast | [`environment.get_time`][time] reads B1 day and time. [`environment.get_simulation`][speed] exposes B2 pause and speed. | MCP samples matched the reported speeds. The on-screen clock was not independently checked. |
+| POC-07 | Household funds | Verified in-game with HUD read-back | [`currency.add_money`][funds] is a `UserCheat` command targeting the current household. | The HUD confirmed a one-unit increase. Persistence after reload and other account types remain unverified. |
+| POC-08 | New computer action | Verified on Computer01 in the tested build | [List][available], [queue][execute] and [inspect][current] existing interactions. The [Data Editor][project] exposes interaction records. | A distinct menu entry appeared and started. The owner observed cancellation and completion in separate runs. Native Programming remained enabled and ran. |
+| POC-09 | Save-linked state | Configuration isolation failed in A → B → A | [`uimod.cfg_save`][cfg] writes mod configuration. [`game.list_saves`][slots] enumerates slots. Neither specifies automatic per-save storage. | Both slots read the same key. Save-bound storage and persistence across a game restart remain unverified. |
 
 ## Native-first expansion research (proposed)
 

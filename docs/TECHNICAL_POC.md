@@ -1,6 +1,6 @@
 # M00 — Technical proof of concept
 
-Technology Expansion retains all nine existing M00 experiments and their evidence requirements. All experiments are pending. Use disposable test saves and development-only mods. Back up test data before writes.
+Technology Expansion retains all nine existing M00 experiments and their evidence requirements. POC-01 and POC-02 have Windows results below. POC-03 passed an owner-run in-game check. POC-04 and POC-05 have single-Zoi results. POC-06 passed the Game MCP clock checks. POC-08 passed on the tested all-in-one computer. POC-07 verified the current household balance change. POC-09 found that UI mod configuration is shared across saves. Use disposable test saves and development-only mods. Back up test data before writes.
 
 | ID | Goal | Minimum success evidence |
 |---|---|---|
@@ -28,7 +28,9 @@ After M00, run only the additional program-type, skill-progress, animation or fr
 
 **Evidence before the run.** Creating an [empty project][project], [local packaging][export] and [activation][manage] are individually **DOCUMENTED**. The end-to-end empty load is a **HYPOTHESIS**. The export guide uses a furniture example and mentions missing asset errors. It does not guarantee a successful export with zero content.
 
-**Actual result.** Pending. No editor, game or MCP session was run for this review. No test artifacts or measured versions exist yet.
+**Actual result (2026-12-23).** Windows NT build 26300, Steam build 27428727, ModKit build 20261204.17819.W.MODKIT.EGS. The SDK version was not captured. Game MCP initially returned zero toggleable mods. Two empty projects were created through My Mod Projects and packaged for Windows through ModKit MCP. AutomationTool rejected both ITE_POC01_491ECC26 and ITE_POC01_R2_975AAAD5 at packaging with exit code 28 and “Packaging cannot proceed” because neither contained a supported content file. No installable artifact was generated. Validation, activation and the disabled control could not run. The game was running during packaging. The nonempty fallback reused ITE_POC01_491ECC26 after the empty attempts. ITE_POC01_R2_975AAAD5 remains empty. The hello_inzoi UI app passed ModKit validation with zero errors and warnings. The owner confirmed that the packaged mod worked in-game and that pressing F2 no longer opened the panel after the mod was disabled and the game restarted. This confirms the nonempty load path through visible UI behavior. No runtime active flags were captured.
+
+**POC-02 connection result (2026-12-23).** Codex discovered ModKit MCP and successfully invoked modkit_list_projects and modkit_list_workspaces. The running game accepted a local HTTP MCP session, identified itself as inzoi-cli 1.0.0, and returned phase loading from cli_call with game.get_state. It also answered mod.list_toggleable. Game MCP was tested directly over HTTP because it was not exposed as a tool in the current Codex session.
 
 ### Prepare the Windows session
 
@@ -64,6 +66,31 @@ The [command contract][mods] distinguishes a saved setting from runtime applicat
 ### Evidence to return to the repository
 
 Use the template below for each attempt. Include the relative output path, sanitized artifact listing, first failing stage if any, and the matching runtime row or state capture for both sessions. Redact unrelated mods, account data, personal paths and credentials. Keep game files and generated binaries local. Update the [capability register](API_CAPABILITIES.md#m00-evidence) with the result, scope and link to the record.
+
+## POC-03 in-game result
+
+The owner confirmed that F2 opened the packaged hello_inzoi panel, two presses of **Test input** advanced its counter to 2, and F2 closed the panel. Camera controls and object selection worked again after closing. The build was not separately captured for this run.
+
+## POC-04 and POC-05 single-Zoi results
+
+- POC-04. Game MCP returned the same controlled entity ID before and after the owner reloaded the save. The save contains one controllable Zoi. The owner deferred the two-Zoi switching check.
+- POC-05. Game MCP returned 22 skills for the controlled Zoi. The Programming entry reported level 10 with a maximum of 10. The owner confirmed that the in-game Skills panel showed Programming level 10. The second-Zoi comparison remains pending.
+
+## POC-06 in-game clock result
+
+On 2026-12-23, the owner selected Pause, Normal and Fast in the active game. Game MCP sampled environment.get_time and environment.get_simulation twice in each mode on day 1010. Pause held at 22:00 for 5.15 real seconds with effective scale 0. Normal advanced from 22:08 to 22:12 in 8.15 real seconds at scale 1.0. Fast advanced from 22:26 to 22:32 in 8.15 real seconds at scale 1.5. The samples matched the reported base rate of two real seconds per game minute, adjusted by the effective scale. The displayed clock was not independently transcribed from the UI.
+
+## POC-08 computer baseline
+
+On 2026-12-23, Game MCP found an all-in-one computer about 1.2 m from the controlled Zoi (session entity 24849). interaction.list_available returned 55 entries, including the enabled native action Launch_Coding_Craft_UI. ModKit MCP found the corresponding InteractionBag row by that ID. The Windows test package ITE_POC08_2FB6FBBD added ITE_POC08_MouseCheck to the Normal and OnOff lists of ObjectSelectionSet: Computer01, retaining the original entries in every state on ModKit read-back. The new entry reused the native mouse-cleaning animation. With the mod active, Game MCP returned 56 interactions and reported the new entry, native mouse cleaning and native Programming as enabled. Game MCP observed the new entry Playing on target 24849. The owner canceled one run from the action queue and observed a separate run finish normally. After that run, Game MCP reported the native Creation_Computer_Coding animation playing on target 24849 with an empty queue. Completion and cancellation were owner observations. A post-disable menu comparison has not been run.
+
+## POC-07 household balance result
+
+With owner approval, Game MCP ran currency.add_money once with amount 1 in the current paused game session. The HUD showed 20,647 before and 20,648 after, and the game displayed confirmation that AddMoney 1 had been applied. This verifies the live household balance change. No manual save or post-reload check was performed.
+
+## POC-09 configuration isolation result
+
+The owner loaded disposable slots POC09_A, POC09_B, then POC09_A. Game MCP wrote marker A with uimod.cfg_save under the ITE_POC01_491ECC26 mod configuration while A was loaded. Before any write in B, uimod.cfg_load returned A. Writing B from slot B replaced the marker, and reloading A returned B. The same mod, section and key were used throughout. This fails the isolation criterion for the configuration API. The game process was not restarted. A save-bound storage mechanism remains untested.
 
 ## Experiment record template
 
