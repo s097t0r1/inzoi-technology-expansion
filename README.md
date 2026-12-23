@@ -21,6 +21,7 @@ The first release will focus on a small set of verified computer activities. Mor
 - [Roadmap](docs/ROADMAP.md)
 - [Game design](docs/GDD.md)
 - [Computer expansion — MVP design](docs/design/COMPUTER_EXPANSION.md)
+- [Programmer activities and program types — technical specification](docs/design/PROGRAMMER_ACTIVITIES.md)
 - [Zer0 — application concept](docs/design/ZER0.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [SDK capability research](docs/API_CAPABILITIES.md)

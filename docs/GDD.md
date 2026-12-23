@@ -31,6 +31,8 @@ Detailed M01 candidates and acceptance criteria: [Computer & Programming Expansi
 
 Extend existing computer interactions and the native Programming skill. Candidate types include small local utilities, diagnostics, creative tools and data-management programs. Determine whether official extension mechanisms allow new types within the native creation/publishing flow. Do not introduce a second product catalog or payment system merely to add a program.
 
+The [technical specification for programmer activities and programs](design/PROGRAMMER_ACTIVITIES.md) lists candidate interactions and software projects, proposed skill requirements and acceptance tests. It proposes a single diagnostic activity for the first playtest after M00.
+
 ### Technology freelancing and cybersecurity (M02, proposed)
 
 Fictional authorized software audits, diagnostics and data recovery assignments can complement the native freelance system if integration is feasible. Closed CTF-style logic puzzles use invented examples and feedback. Keep unrelated native professions unchanged.

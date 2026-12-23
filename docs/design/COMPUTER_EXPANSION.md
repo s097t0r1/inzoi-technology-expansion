@@ -16,6 +16,8 @@ A Zoi already has a computer, everyday obligations and possibly a programming-re
 
 Start with one of these, not all three. Evaluate the installed game first so an activity never duplicates a native option without adding value. All input and output is fictional game content.
 
+See the [technical specification](PROGRAMMER_ACTIVITIES.md) for individual activities, software project briefs and acceptance tests. The proposed first test is A01, a short diagnostic exercise with a sample report. The remaining entries are candidates for later review.
+
 ## Interaction lifecycle
 
 - Entry: use the native computer menu or verified overlay access. Display available choices and prerequisites.
