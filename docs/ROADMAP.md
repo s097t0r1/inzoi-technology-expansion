@@ -1,5 +1,7 @@
 # Roadmap v1.0 — Technology Expansion
 
+![An illustrated path from a home computer toward a bright city horizon](../assets/branding/roadmap-hero.png)
+
 **Direction:** Native First / Expansion First. **Current milestone: M00.** This is a reset of the active roadmap, not an intermediate stage of the previous overhaul. The owner requested the pivot on 22 December 2026. Milestone labels beyond M00 and release numbers are planning proposals; no delivery dates or future systems are promised.
 
 | Milestone | Scope | Exit criteria | Indicative release |
